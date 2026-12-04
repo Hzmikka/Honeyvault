@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checklist Vender en Línea</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, cálido y directo, para dueños de pastelería
+   IDEA una caja de pastelería de seis huecos: cada pieza de la web que cumples llena un hueco
+   PICTURE la caja dibujada grande, con 6 huecos que se llenan con un roll al completar cada pieza
+   COLOUR cacao #2E1B1B y rosa cerezo #F5CBD9 de Honeyvault, miel #C98927 como acento
+   TYPE Oswald para títulos y texto, condensada como la marca
+   LAYOUT laptop: título y caja a la izquierda fija, lista de piezas a la derecha; móvil: título, caja, lista */
+:root{color-scheme:light dark;--bg:light-dark(#F5CBD9,#2E1B1B);--paper:light-dark(#FCE6ED,#3a2424);--ink:light-dark(#2E1B1B,#FCE6ED);--soft:light-dark(#6b4f4f,#d9b8c3);--line:light-dark(rgba(46,27,27,.22),rgba(245,203,217,.2));--cocoa:#2E1B1B;--honey:#C98927;--honeyD:#B77520}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 Oswald,"Arial Narrow",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.05;letter-spacing:-.01em;text-wrap:balance}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--honey);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--cocoa);color:#FCE6ED;padding:12px max(5vw,16px);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:15px}
+.top b{font-weight:600}
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(24px,4vw,56px) max(5vw,16px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:start}
+.side{position:sticky;top:20px}
+.side h1{font-size:clamp(34px,4.4vw,50px);font-weight:700}
+.lede{color:var(--soft);margin:12px 0 20px;max-width:34em}
+.box{background:var(--cocoa);border-radius:22px;padding:16px;box-shadow:0 18px 40px rgba(46,27,27,.28)}
+.box svg{display:block;width:100%;height:auto}
+.score{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:16px}
+.score strong{font-size:clamp(40px,6vw,64px);font-weight:700;line-height:1;white-space:nowrap}
+.score span{color:var(--soft);font-size:16px}
+.verdict{margin:8px 0 0;font-size:19px;font-weight:500}
+.reset{margin-top:14px;background:none;border:1px solid var(--line);border-radius:99px;padding:8px 16px;cursor:pointer;min-height:44px}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}.side{position:static}}
+</style>
+<div class="top"><span><b>Celeste Web Studio</b> · checklist para pastelerías</span><a href="/">Ver la demo Honeyvault ↗</a></div>
+<main class="wrap">
+<aside class="side">
+<h1>¿Tu web vende o solo enseña el menú?</h1>
+<p class="lede">Seis piezas separan una web de pastelería de un PDF con precios. Marca lo que tu web ya hace: cada pieza completa llena un hueco de la caja.</p>
+<div class="box"><svg id="boxsvg" viewBox="0 0 600 420" role="img" aria-label="Caja de seis piezas"></svg></div>
+<div class="score"><strong id="count">0 / 6</strong><span id="checks">0 de 18 puntos</span></div>
+<p class="verdict" id="verdict"></p>
+<button class="reset" id="reset" type="button">Empezar de nuevo</button>
+</aside>
+<style>
+.list{display:grid;gap:16px}
+.piece{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:20px 22px}
+.piece.done{border-color:var(--honey);box-shadow:0 0 0 2px var(--honey) inset}
+.ph{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.num{flex:none;width:44px;height:44px;border-radius:99px;display:grid;place-items:center;background:var(--cocoa);color:#FCE6ED;font-weight:700;font-size:20px;border:3px solid var(--honey)}
+.ph h2{font-size:clamp(24px,2.6vw,30px);font-weight:600}
+.why{color:var(--soft);margin:4px 0 12px;font-size:16px}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);cursor:pointer;font-size:17px}
+.chk input{appearance:none;flex:none;width:26px;height:26px;margin:1px 0 0;border:2px solid var(--ink);border-radius:7px;display:grid;place-items:center;cursor:pointer;background:transparent}
+.chk input:checked{background:var(--honey);border-color:var(--honey)}
+.chk input:checked::after{content:"";width:8px;height:14px;border:solid var(--cocoa);border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
+.see{display:inline-block;margin-top:8px;font-size:15px;color:var(--soft)}
+</style>
+<section class="list" id="list" aria-label="Las seis piezas"></section>
+</main>
+<style>
+.cta{background:var(--cocoa);color:#FCE6ED;padding:clamp(32px,5vw,64px) max(5vw,16px)}
+.cta-in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px;align-items:center}
+.cta h2{font-size:clamp(30px,3.8vw,44px);font-weight:700}
+.cta p{color:#e7c6d1;margin:12px 0 0;max-width:36em}
+.card{background:#FCE6ED;color:#2E1B1B;border-radius:20px;padding:22px}
+.card h3{font-size:22px;font-weight:600}
+.mail{display:block;margin:12px 0 4px;font-size:24px;font-weight:600;overflow-wrap:anywhere}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:99px;border:2px solid #2E1B1B;text-decoration:none;font-weight:500;background:none;cursor:pointer}
+.btn.dark{background:#2E1B1B;color:#FCE6ED}
+.foot{font-size:14px;color:#cfaab7;max-width:1180px;margin:28px auto 0}
+@media(max-width:760px){.cta-in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="cta">
+<div class="cta-in">
+<div>
+<h2>¿Te faltan piezas?</h2>
+<p>Celeste Web Studio diseña y construye webs de pastelería con las seis: catálogo, cajas, horario real, cobertura de entrega, existencias por tienda y cotizador de eventos. Puedes probarlas todas funcionando en Honeyvault, nuestra pastelería de demostración.</p>
+</div>
+<div class="card">
+<h3>Escríbenos con tu resultado</h3>
+<a class="mail" href="mailto:celestewebstudio@gmail.com?subject=Checklist%20pasteler%C3%ADa">celestewebstudio@gmail.com</a>
+<div class="btns">
+<button class="btn dark" id="copy" type="button">Copiar mi resultado</button>
+<a class="btn" href="/">Probar Honeyvault ↗</a>
+</div>
+</div>
+</div>
+<p class="foot">Honeyvault es una pastelería ficticia creada por Celeste Web Studio para mostrar una web completa; sus pedidos y precios son de ejemplo.</p>
+</section>
+<script>
+{
+const P=[
+{t:"Catálogo",s:"Catálogo",w:"El cliente decide con los ojos y en el celular.",a:"#textures",c:["Cada producto tiene foto de cerca y precio visible, sin abrir un PDF.","Los alérgenos están escritos junto a cada producto.","Todo se lee en el celular sin hacer zoom."]},
+{t:"Cajas cerradas",s:"Cajas",w:"Responde “¿para cuántas personas alcanza?” antes de que te lo pregunten.",a:"#boxes",c:["Ofreces cajas o paquetes con un número fijo de piezas.","Cada caja dice para cuántas personas alcanza.","El cliente ve el surtido exacto antes de pedir."]},
+{t:"Horario real",s:"Horario",w:"Nadie debería poder pedir para una hora en que estás cerrado.",a:"#large-order-inquiry",c:["Solo se pueden elegir horas en que la tienda está abierta.","Se respeta el tiempo de preparación: no se puede pedir para “ya”.","Los días cerrados no aparecen como disponibles."]},
+{t:"Cobertura de entrega",s:"Cobertura",w:"El cliente sabe si llegas a su casa antes de escribirte.",a:"#locations",c:["El cliente escribe su código postal y ve si entregas en su zona.","Ve el costo de envío y el pedido mínimo antes de pedir.","Si no hay entrega, la web le ofrece recogida."]},
+{t:"Existencias por tienda",s:"Existencias",w:"Un “se acabó” después de pagar cuesta un cliente.",a:"#large-order-inquiry",c:["El inventario va por tienda y por fecha.","Un producto agotado se avisa antes de pedir, no después.","La web ofrece una alternativa: otra tienda u otro día."]},
+{t:"Cotizador de eventos",s:"Cotizador",w:"Los pedidos grandes no deberían esperar a que contestes mensajes.",a:"#large-orders",c:["Para eventos, el cliente indica invitados, fecha y sabores.","Ve al instante un presupuesto orientativo y desglosado.","Tu equipo solo revisa disponibilidad y confirma."]}
+];
+const KEY="celeste-checklist-v1";
+let st=[];
+try{st=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){st=[]}
+if(!Array.isArray(st)||st.length!==18)st=Array(18).fill(false);
+const list=document.getElementById("list");
+list.innerHTML=P.map((p,i)=>`<article class="piece" id="pz${i}"><div class="ph"><span class="num">${i+1}</span><h2>${p.t}</h2></div><p class="why">${p.w}</p>${p.c.map((c,j)=>`<label class="chk"><input type="checkbox" id="c${i}-${j}" data-k="${i*3+j}"><span>${c}</span></label>`).join("")}<a class="see" href="/${p.a}">Ver esta pieza en Honeyvault ↗</a></article>`).join("");
+const svg=document.getElementById("boxsvg");
+const roll=(cx,cy,r)=>{let d="";for(let k=0;k<4;k++){const rr=r*(0.25+k*0.22);d+=`<circle cx="${cx}" cy="${cy}" r="${rr.toFixed(1)}" fill="none" stroke="#7a4a1c" stroke-width="${(r*0.09).toFixed(1)}" opacity="${0.55+k*0.1}"/>`}return `<circle cx="${cx}" cy="${cy+4}" r="${r}" fill="rgba(0,0,0,.18)"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="#d9963f"/><circle cx="${cx-r*.18}" cy="${cy-r*.2}" r="${r*.78}" fill="#e8ab55"/>${d}<path d="M ${cx-r*.55} ${cy-r*.62} q ${r*.4} ${-r*.25} ${r*.8} 0" stroke="#fff4e0" stroke-width="${(r*.1).toFixed(1)}" fill="none" stroke-linecap="round" opacity=".7"/>`};
+function drawBox(done){
+const W=600,H=420,pad=34,gw=(W-2*pad-2*16)/3,gh=(H-2*pad-16-40)/2;
+let s=`<rect x="8" y="8" width="${W-16}" height="${H-16}" rx="26" fill="#F5CBD9"/><rect x="${pad-10}" y="${pad-10}" width="${W-2*pad+20}" height="${H-2*pad+20-40}" rx="18" fill="#2E1B1B"/>`;
+P.forEach((p,i)=>{const x=pad+(i%3)*(gw+16),y=pad+Math.floor(i/3)*(gh+16),cx=x+gw/2,cy=y+gh/2-8;
+s+=`<rect x="${x}" y="${y}" width="${gw}" height="${gh}" rx="14" fill="${done[i]?"#F5CBD9":"#3d2626"}" stroke="${done[i]?"#C98927":"rgba(245,203,217,.35)"}" stroke-width="${done[i]?4:2}" ${done[i]?"":'stroke-dasharray="8 7"'}/>`;
+s+=done[i]?roll(cx,cy,Math.min(gw,gh)*0.3):`<text x="${cx}" y="${cy+12}" text-anchor="middle" font-family="Oswald,sans-serif" font-size="40" font-weight="700" fill="rgba(245,203,217,.45)">${i+1}</text>`;
+s+=`<text x="${cx}" y="${y+gh-14}" text-anchor="middle" font-family="Oswald,sans-serif" font-size="22" font-weight="500" fill="${done[i]?"#2E1B1B":"rgba(245,203,217,.7)"}">${p.s}</text>`});
+s+=`<text x="${W/2}" y="${H-24}" text-anchor="middle" font-family="Oswald,sans-serif" font-size="22" font-weight="600" fill="#2E1B1B">Vender en línea · caja de 6 piezas</text>`;
+svg.innerHTML=s}
+const V=["Tu web todavía funciona como menú: el cliente tiene que escribirte para casi todo.","Tienes una base. Cada pieza que falta es una conversación que hoy contestas a mano.","Vas a medio camino: tus clientes ya pueden avanzar solos en parte del pedido.","Tu web ya vende; las piezas que faltan son las que más mensajes te ahorran.","Caja completa: tu web vende en línea de verdad."];
+function render(){
+document.querySelectorAll("#list input").forEach(el=>{el.checked=!!st[+el.dataset.k]});
+const done=P.map((_,i)=>st[i*3]&&st[i*3+1]&&st[i*3+2]);
+const n=done.filter(Boolean).length,pts=st.filter(Boolean).length;
+P.forEach((_,i)=>document.getElementById("pz"+i).classList.toggle("done",done[i]));
+document.getElementById("count").textContent=`${n} / 6`;
+document.getElementById("checks").textContent=`${pts} de 18 puntos`;
+document.getElementById("verdict").textContent=V[n===6?4:n>=4?3:n>=2?2:pts>0?1:0];
+drawBox(done)}
+list.addEventListener("change",e=>{const k=e.target.dataset.k;if(k===undefined)return;st[+k]=e.target.checked;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(err){}render()});
+document.getElementById("reset").addEventListener("click",()=>{st=Array(18).fill(false);try{localStorage.removeItem(KEY)}catch(err){}render()});
+document.getElementById("copy").addEventListener("click",async e=>{const done=P.map((_,i)=>st[i*3]&&st[i*3+1]&&st[i*3+2]);const txt=`Mi resultado del checklist: ${done.filter(Boolean).length}/6 piezas.\nTengo: ${P.filter((_,i)=>done[i]).map(p=>p.t).join(", ")||"ninguna completa"}.\nMe falta: ${P.filter((_,i)=>!done[i]).map(p=>p.t).join(", ")||"nada"}.`;const b=e.currentTarget;try{await navigator.clipboard.writeText(txt);b.textContent="Copiado"}catch(err){b.textContent="No se pudo copiar"}setTimeout(()=>{b.textContent="Copiar mi resultado"},1800)});
+render();
+}
+</script>
+</body>
+</html>

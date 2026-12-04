@@ -38,7 +38,10 @@ button,input{font:inherit;color:inherit}
 .score strong{font-size:clamp(40px,6vw,64px);font-weight:700;line-height:1;white-space:nowrap}
 .score span{color:var(--soft);font-size:16px}
 .verdict{margin:8px 0 0;font-size:19px;font-weight:500}
-.reset{margin-top:14px;background:none;border:1px solid var(--line);border-radius:99px;padding:8px 16px;cursor:pointer;min-height:44px}
+.aside-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.reset{background:none;border:1px solid var(--line);border-radius:99px;padding:8px 16px;cursor:pointer;min-height:44px}
+.sendlink{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:99px;background:var(--cocoa);color:#FCE6ED;text-decoration:none;font-weight:500}
+.sendlink.full{background:var(--honey);color:var(--cocoa);font-weight:600}
 @media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}.side{position:static}}
 </style>
 <div class="top"><span><b>Celeste Web Studio</b> · checklist para pastelerías</span><a href="/">Ver la demo Honeyvault ↗</a></div>
@@ -49,7 +52,7 @@ button,input{font:inherit;color:inherit}
 <div class="box"><svg id="boxsvg" viewBox="0 0 600 420" role="img" aria-label="Caja de seis piezas"></svg></div>
 <div class="score"><strong id="count">0 / 6</strong><span id="checks">0 de 18 puntos</span></div>
 <p class="verdict" id="verdict"></p>
-<button class="reset" id="reset" type="button">Empezar de nuevo</button>
+<div class="aside-btns"><a class="sendlink" id="sendLink" href="#enviar">Enviar mi checklist ↓</a><button class="reset" id="reset" type="button">Empezar de nuevo</button></div>
 </aside>
 <style>
 .list{display:grid;gap:16px}
@@ -78,6 +81,18 @@ button,input{font:inherit;color:inherit}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:99px;border:2px solid #2E1B1B;text-decoration:none;font-weight:500;background:none;cursor:pointer}
 .btn.dark{background:#2E1B1B;color:#FCE6ED}
+.cta .card p{color:#6b4f4f;max-width:none}
+.hint{margin:6px 0 12px;font-size:15px}
+.card label{display:block;font-size:15px;font-weight:500;margin-bottom:10px}
+.card input,.card textarea{display:block;width:100%;margin-top:4px;font-size:16px;padding:10px 12px;border:1px solid rgba(46,27,27,.45);border-radius:10px;background:#fff7fa;color:#2E1B1B;font-family:inherit}
+.card textarea{resize:vertical}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:0 10px}
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.status{min-height:1.5em;margin:10px 0 0;font-size:16px;font-weight:500}
+.cta .card .status{color:#2E1B1B}.cta .card .status.ok{color:#38644D}.cta .card .status.err{color:#8B4C42}
+.mailtxt{margin:8px 0 0;font-size:14px;color:#6b4f4f;overflow-wrap:anywhere}
+.card.full{box-shadow:0 0 0 4px var(--honey)}
+.btn[disabled]{opacity:.6;cursor:default}
 .foot{font-size:14px;color:#cfaab7;max-width:1180px;margin:28px auto 0}
 @media(max-width:760px){.cta-in{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -87,13 +102,18 @@ button,input{font:inherit;color:inherit}
 <h2>¿Te faltan piezas?</h2>
 <p>Celeste Web Studio diseña y construye webs de pastelería con las seis: catálogo, cajas, horario real, cobertura de entrega, existencias por tienda y cotizador de eventos. Puedes probarlas todas funcionando en Honeyvault, nuestra pastelería de demostración.</p>
 </div>
-<div class="card">
-<h3>Escríbenos con tu resultado</h3>
-<a class="mail" href="mailto:celestewebstudio@gmail.com?subject=Checklist%20pasteler%C3%ADa">celestewebstudio@gmail.com</a>
-<div class="btns">
-<button class="btn dark" id="copy" type="button">Copiar mi resultado</button>
-<a class="btn" href="/">Probar Honeyvault ↗</a>
-</div>
+<div class="card" id="enviar">
+<h3 id="sendTitle">Envíanos tu checklist</h3>
+<p class="hint">Llega a Celeste Web Studio con tu resultado, esté completo o no. Te respondemos con la pieza por la que empezaríamos.</p>
+<form id="sendForm" novalidate>
+<div class="row2"><label for="fName">Nombre<input id="fName" name="name" autocomplete="name" maxlength="80"></label><label for="fBiz">Pastelería<input id="fBiz" name="business" autocomplete="organization" maxlength="120"></label></div>
+<label for="fContact">Email o WhatsApp<input id="fContact" name="contact" autocomplete="email" maxlength="120" required placeholder="tu@correo.com o +1 305 555 0142"></label>
+<label for="fMsg">Mensaje (opcional)<textarea id="fMsg" name="message" rows="2" maxlength="1000"></textarea></label>
+<label class="hp" aria-hidden="true">Sitio web<input id="fWeb" name="website" tabindex="-1" autocomplete="off"></label>
+<div class="btns"><button class="btn dark" type="submit" id="sendBtn">Enviar checklist</button><a class="btn" id="mailBtn" href="mailto:celestewebstudio@gmail.com">Escribir correo</a></div>
+<p class="status" id="sendStatus" role="status"></p>
+</form>
+<p class="mailtxt">También puedes escribir a <b>celestewebstudio@gmail.com</b></p>
 </div>
 </div>
 <p class="foot">Honeyvault es una pastelería ficticia creada por Celeste Web Studio para mostrar una web completa; sus pedidos y precios son de ejemplo.</p>
@@ -134,10 +154,24 @@ P.forEach((_,i)=>document.getElementById("pz"+i).classList.toggle("done",done[i]
 document.getElementById("count").textContent=`${n} / 6`;
 document.getElementById("checks").textContent=`${pts} de 18 puntos`;
 document.getElementById("verdict").textContent=V[n===6?4:n>=4?3:n>=2?2:pts>0?1:0];
-drawBox(done)}
+drawBox(done);if(typeof syncSend==="function")syncSend()}
 list.addEventListener("change",e=>{const k=e.target.dataset.k;if(k===undefined)return;st[+k]=e.target.checked;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(err){}render()});
 document.getElementById("reset").addEventListener("click",()=>{st=Array(18).fill(false);try{localStorage.removeItem(KEY)}catch(err){}render()});
-document.getElementById("copy").addEventListener("click",async e=>{const done=P.map((_,i)=>st[i*3]&&st[i*3+1]&&st[i*3+2]);const txt=`Mi resultado del checklist: ${done.filter(Boolean).length}/6 piezas.\nTengo: ${P.filter((_,i)=>done[i]).map(p=>p.t).join(", ")||"ninguna completa"}.\nMe falta: ${P.filter((_,i)=>!done[i]).map(p=>p.t).join(", ")||"nada"}.`;const b=e.currentTarget;try{await navigator.clipboard.writeText(txt);b.textContent="Copiado"}catch(err){b.textContent="No se pudo copiar"}setTimeout(()=>{b.textContent="Copiar mi resultado"},1800)});
+const sendBtn=document.getElementById("sendBtn"),mailBtn=document.getElementById("mailBtn"),status=document.getElementById("sendStatus"),form=document.getElementById("sendForm");
+let sent=false;
+function summary(){const done=P.map((_,i)=>st[i*3]&&st[i*3+1]&&st[i*3+2]);return{n:done.filter(Boolean).length,pts:st.filter(Boolean).length,have:P.filter((_,i)=>done[i]).map(p=>p.t),miss:P.filter((_,i)=>!done[i]).map(p=>p.t)}}
+function mailHref(){const s=summary(),f=id=>document.getElementById(id).value.trim();const lines=[`Hola, Celeste Web Studio:`,``,`Este es el resultado del checklist de mi pastelería${f("fBiz")?" ("+f("fBiz")+")":""}: ${s.n}/6 piezas (${s.pts} de 18 puntos).`,`Tengo: ${s.have.join(", ")||"ninguna completa"}.`,`Me falta: ${s.miss.join(", ")||"nada"}.`,``,f("fMsg"),``,f("fName")].filter((l,i,a)=>!(l===""&&a[i-1]===""));return `mailto:celestewebstudio@gmail.com?subject=${encodeURIComponent(`Checklist pastelería · ${s.n}/6 piezas`)}&body=${encodeURIComponent(lines.join("\n"))}`}
+function syncSend(){const s=summary();if(!sent)sendBtn.textContent=s.n===6?"Enviar mi caja completa":`Enviar checklist (${s.n}/6)`;mailBtn.href=mailHref();const full=s.n===6;document.getElementById("enviar").classList.toggle("full",full);const l=document.getElementById("sendLink");l.classList.toggle("full",full);l.textContent=full?"¡Caja completa! Envíala ↓":"Enviar mi checklist ↓";document.getElementById("sendTitle").textContent=full?"¡Caja completa! Envíala":"Envíanos tu checklist"}
+form.addEventListener("input",()=>{mailBtn.href=mailHref()});
+mailBtn.addEventListener("click",()=>{mailBtn.href=mailHref()});
+form.addEventListener("submit",async e=>{e.preventDefault();if(sent)return;const v=id=>document.getElementById(id).value.trim();const c=v("fContact");const ok=c.includes("@")?/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c):(/^\+?[\d\s().-]+$/.test(c)&&c.replace(/\D/g,"").length>=10);
+if(!ok){status.className="status err";status.textContent="Escribe un email válido o un WhatsApp con código de área para poder responderte.";document.getElementById("fContact").focus();return}
+sendBtn.disabled=true;status.className="status";status.textContent="Enviando…";
+try{const r=await fetch("/api/checklist",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:v("fName"),business:v("fBiz"),contact:c,message:v("fMsg"),website:v("fWeb"),checks:st})});
+if(r.ok){sent=true;status.className="status ok";status.textContent="¡Enviado! Celeste Web Studio te responderá pronto.";sendBtn.textContent="Enviado ✓";return}
+status.className="status err";status.textContent=r.status===400?"Revisa tu email o WhatsApp e inténtalo de nuevo.":"No se pudo enviar desde aquí. Usa «Escribir correo»: ya lleva tu resultado."}
+catch(err){status.className="status err";status.textContent="Sin conexión. Usa «Escribir correo»: ya lleva tu resultado."}
+sendBtn.disabled=false});
 render();
 }
 </script>
